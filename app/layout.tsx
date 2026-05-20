@@ -31,7 +31,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://zihan-portfolio.local'),
+  metadataBase: new URL('https://zihanedits.vercel.app'),
   title: 'Zihan — Short-Form Video Editor & Retention-Focused Content Operator',
   description:
     'Zihan is a short-form video editor and content operator creating retention-focused Reels, TikToks, Shorts, talking-head edits, podcast clips, and agency white-label video edits.',
