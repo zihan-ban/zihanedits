@@ -9,7 +9,7 @@ export default function About() {
             <div className="photo-frame">
               <img
                 src="/assets/zihan-profile.jpg"
-                alt="Sayeed Sabit Zihan — Short-form video editor"
+                alt="Sayeed Sabit Zihan — Video editor and designer"
                 loading="lazy"
                 decoding="async"
               />
@@ -18,7 +18,7 @@ export default function About() {
             <div className="stat-strip" role="list">
               <span className="strip-tag" role="listitem">Based in Dhaka</span>
               <span className="strip-tag" role="listitem">Available Worldwide</span>
-              <span className="strip-tag" role="listitem">48hr Turnaround</span>
+              <span className="strip-tag" role="listitem">Fast Turnaround</span>
             </div>
           </div>
 
@@ -26,29 +26,22 @@ export default function About() {
           <div className="about-text-col reveal" data-delay="1">
             <span className="eyebrow">About</span>
             <h2 className="display" id="about-heading">
-              The operator<br /><span className="accent">behind the work.</span>
+              The editor<br /><span className="accent">behind the work.</span>
             </h2>
 
             <div className="about-body">
               <p>
-                I&apos;m Zihan — a short-form video editor and content operator who spends his days
-                obsessing over the things most edits ignore. Retention curves. Hook structure. Caption
-                rhythm. The weight of a punch-in. Where sound design earns its keep. And the silence
-                between cuts, which is almost always doing more work than the cuts themselves.
+                I&apos;m Zihan — a video editor and designer based in Dhaka, working with creators,
+                brands, and agencies worldwide. I obsess over what keeps people watching: retention,
+                pacing, hooks, and the silence between cuts. Fast turnaround, clean feedback loop,
+                no endless back-and-forth.
               </p>
-              <p>
-                Based in Dhaka, available worldwide. I work in 9:16 native — Reels, TikToks, Shorts —
-                and deliver in 48 hours from a locked brief. Clear feedback loop, focused revisions, no
-                endless back-and-forth. The system is built to be predictable enough to scale, flexible
-                enough to serve a single founder or a full agency roster.
-              </p>
-              <p>Every project gets treated like it&apos;s my own. That&apos;s it.</p>
             </div>
 
             <div className="about-work-on">
               <span className="eyebrow">What I work on</span>
               <div className="work-on-tags" role="list">
-                {['Reels','TikToks','Shorts','Podcast clips','Talking-head edits','Agency white-label'].map((t) => (
+                {['Shorts / Reels / TikToks','YouTube long-form','Talking-head','Podcast clips','Thumbnails & brand design','Agency white-label'].map((t) => (
                   <span key={t} className="t" role="listitem">{t}</span>
                 ))}
               </div>

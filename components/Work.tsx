@@ -1,49 +1,9 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { SHORT_FORM_VIDEOS } from '@/lib/content';
 
-const CARDS = [
-  {
-    index: 0,
-    videoId: 'YFxIHP_t-H0',
-    tag: 'Featured Drop',
-    title: 'Featured Drop',
-    desc: 'Flagship YouTube Short — hook-first, clean payoff.',
-    alt: 'Featured YouTube Short by Zihan — flagship hook-driven edit',
-  },
-  {
-    index: 1,
-    videoId: 'rlUiR-QDzL0',
-    tag: 'Retention Edit',
-    title: 'Retention Edit',
-    desc: 'Pacing tuned for watch-time, no wasted frames.',
-    alt: 'Retention-focused short-form edit by Zihan',
-  },
-  {
-    index: 2,
-    videoId: 'HbC2eY89vKQ',
-    tag: 'Short-Form System',
-    title: 'Short-Form System',
-    desc: 'Series-level edit. Repeatable, scales cleanly.',
-    alt: 'Short-form video editing system by Zihan — series-level work',
-  },
-  {
-    index: 3,
-    videoId: 'zZ9c_4B0ZWc',
-    tag: 'Talking Head',
-    title: 'Talking Head',
-    desc: 'Punch-ins, precision captions, authority pacing.',
-    alt: 'Retention-focused talking-head edit by Zihan',
-  },
-  {
-    index: 4,
-    videoId: 'DfuHyIoAUDI',
-    tag: 'Creator Edit',
-    title: 'Creator Edit',
-    desc: 'Feed-native rhythm. Emphasis, zooms, silence.',
-    alt: 'Creator-style short-form edit by Zihan — rhythm and emphasis',
-  },
-];
+const CARDS = SHORT_FORM_VIDEOS.map((v, index) => ({ ...v, index }));
 
 const N = CARDS.length;
 
@@ -139,16 +99,15 @@ export default function Work() {
 
         <div className="sec-head">
           <div>
-            <span className="eyebrow reveal">Selected Work</span>
+            <span className="eyebrow reveal">Short-Form Work</span>
             <h2 className="display reveal" data-delay="1" id="work-heading">
               Not just edits.<br /><span className="accent">Case studies.</span>
             </h2>
           </div>
           <div className="copy reveal" data-delay="2">
             <p className="body">
-              Every project is built around the viewer&apos;s attention — hook, rhythm, captions, pacing,
-              silence, and payoff. Below: a sampling of recent short-form video editing projects and
-              the strategic role I played in each.
+              Recent short-form projects, each built around the viewer&apos;s attention — hook,
+              rhythm, pacing, and payoff.
             </p>
           </div>
         </div>

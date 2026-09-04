@@ -39,35 +39,21 @@ export default function Hero() {
       const gsap = (await import('gsap')).default;
 
       ctx = gsap.context(() => {
+        // Same reveal language as the rest of the site:
+        // fade + 18px rise, 0.55s, power2.out, 0.08s stagger.
         const tl = gsap.timeline({ delay: 0.9 });
 
-        // Use fromTo so toVars explicitly set opacity:1, overriding CSS opacity:0
-        tl.fromTo(eyebrowRef.current,
-          { opacity: 0, y: 20, filter: 'blur(4px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, ease: 'power3.out' },
-        0)
-        .fromTo(headlineRef.current,
-          { opacity: 0, y: 28, filter: 'blur(6px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out' },
-        0.12)
-        .fromTo(subtitleRef.current,
-          { opacity: 0, y: 20, filter: 'blur(3px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, ease: 'power3.out' },
-        0.32)
-        .fromTo(ctaRowRef.current,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
-        0.48)
-        .fromTo(metaRef.current,
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' },
-        0.62);
+        tl.fromTo(
+          [eyebrowRef.current, headlineRef.current, subtitleRef.current, ctaRowRef.current, metaRef.current],
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out', stagger: 0.08 },
+        0);
 
-        // Chips: only animate opacity to avoid conflicting with CSS float transforms
+        // Chips: opacity only — their rotation is static CSS
         const chips = document.querySelectorAll('.chip');
         gsap.fromTo(chips,
           { opacity: 0 },
-          { opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.95 }
+          { opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power2.out', delay: 0.95 }
         );
       });
     }
@@ -105,18 +91,18 @@ export default function Hero() {
         ))}
 
         <div className="hero-eyebrow-wrap" ref={eyebrowRef}>
-          <span className="eyebrow">Short-Form Content Operator</span>
+          <span className="eyebrow">Video Editor &amp; Designer</span>
         </div>
 
         <h1 className="display hero-display hero-headline" id="hero-h1" ref={headlineRef}>
-          <span className="line"><em>Short-form videos</em></span>
-          <span className="line">built to <span className="accent">hold attention.</span></span>
+          <span className="line"><em>Short-form. Long-form.</em></span>
+          <span className="line">Built to <span className="accent">hold attention.</span></span>
         </h1>
 
         <p className="hero-sub" ref={subtitleRef}>
-          Retention-focused short-form video editing for creators, personal brands, and agencies.
-          Instagram Reels, TikToks, and YouTube Shorts that look premium, feel sharp,
-          and keep people watching.
+          Retention-focused editing for creators, brands, and agencies — Reels, TikToks, and
+          Shorts alongside full YouTube videos, with design support for thumbnails and
+          brand visuals.
         </p>
 
         <div className="hero-cta-row" ref={ctaRowRef}>
@@ -146,8 +132,8 @@ export default function Hero() {
             <span className="dot" aria-hidden="true" />
             <span>{availMonth}</span>
           </span>
-          <span>Reels · TikTok · Shorts</span>
-          <span>Retention-focused · 48hr turnaround</span>
+          <span>Short-Form · Long-Form · Design</span>
+          <span>48hr Shorts · 3–5d Long-Form</span>
         </div>
       </div>
     </section>

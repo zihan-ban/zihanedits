@@ -5,40 +5,22 @@ import { useEffect, useRef } from 'react';
 const SERVICES = [
   {
     id: 'svc1',
-    eyebrow: '01 / Editing',
+    eyebrow: '01 / Short-Form',
     title: 'Short-form',
     accent: 'editing.',
-    desc: 'Sharp, polished Instagram Reels, TikToks, and YouTube Shorts built for maximum retention and scroll-stopping hooks.',
+    desc: 'Reels, TikToks, Shorts, talking-head, and podcast clips — retention-focused, with platform-native pacing. White-label available for agencies.',
     variant: '',
     object: 'timeline',
   },
   {
     id: 'svc2',
-    eyebrow: '02 / Founder',
+    eyebrow: '02 / Long-Form',
     eyebrowWarm: true,
-    title: 'Talking head',
-    accent: '& founder.',
-    desc: 'Clean pacing, punch-in cuts, precision captions, and authority-focused structure for coaches, founders, and personal brands.',
+    title: 'Long-form',
+    accent: 'editing.',
+    desc: 'Full YouTube videos edited end-to-end — pacing, structure, sound design, and retention editing from raw footage to publish-ready.',
     variant: 'warm',
     object: 'wave',
-  },
-  {
-    id: 'svc3',
-    eyebrow: '03 / Repurpose',
-    title: 'Podcast',
-    accent: 'repurposing.',
-    desc: 'Turn long-form podcast footage into high-performing short-form clips. Smart clip selection, captions, and platform-native pacing.',
-    variant: 'dark',
-    object: 'stack',
-  },
-  {
-    id: 'svc4',
-    eyebrow: '04 / Agency',
-    title: 'Agency',
-    accent: 'white-label.',
-    desc: 'Reliable agency white-label video editing support for studios that need more output without compromising quality or turnaround.',
-    variant: '',
-    object: 'cards',
   },
 ];
 
@@ -63,23 +45,6 @@ function WaveObject({ waveRef }: { waveRef: React.RefObject<HTMLDivElement | nul
   return <div className="object obj-wave" id="objWave" ref={waveRef} aria-hidden="true" />;
 }
 
-function StackObject() {
-  return (
-    <div className="object obj-stack" aria-hidden="true">
-      <div className="frame f1" /><div className="frame f2" /><div className="frame f3" />
-    </div>
-  );
-}
-
-function CardsObject() {
-  return (
-    <div className="object obj-cards" aria-hidden="true">
-      <div className="card c1" /><div className="card c2" />
-      <div className="card c3" /><div className="card c4" />
-    </div>
-  );
-}
-
 export default function Services() {
   const waveRef = useRef<HTMLDivElement>(null);
 
@@ -87,14 +52,13 @@ export default function Services() {
     const wave = waveRef.current;
     if (!wave) return;
 
+    // Static waveform — heights vary, no animation
     let html = '';
     for (let i = 0; i < 34; i++) {
       const baseH = 10 + Math.abs(Math.sin(i * 0.62) * 78) + Math.random() * 28;
       const h = Math.min(baseH, 120).toFixed(1);
-      const delay = (i * 0.055).toFixed(2);
-      const dur = (1.4 + Math.random() * 0.9).toFixed(2);
       const opacity = (0.55 + (i % 3) * 0.13).toFixed(2);
-      html += `<div class="bar" style="height:${h}px;opacity:${opacity};animation-delay:${delay}s;animation-duration:${dur}s;"></div>`;
+      html += `<div class="bar" style="height:${h}px;opacity:${opacity};"></div>`;
     }
     wave.innerHTML = html;
   }, []);
@@ -111,8 +75,7 @@ export default function Services() {
           </div>
           <div className="copy reveal" data-delay="2">
             <p className="body">
-              Four lanes of short-form video editing — each with its own pacing logic, hook structure,
-              and platform behavior. Pick the one that fits the brief, or combine them into a content system.
+              Two lanes of editing — short-form and long-form — with design support on tap.
             </p>
           </div>
         </div>
@@ -127,8 +90,6 @@ export default function Services() {
             >
               {svc.object === 'timeline' && <TimelineObject />}
               {svc.object === 'wave' && <WaveObject waveRef={waveRef} />}
-              {svc.object === 'stack' && <StackObject />}
-              {svc.object === 'cards' && <CardsObject />}
 
               <div className="service-head">
                 <span className={`eyebrow service-eyebrow${svc.eyebrowWarm ? ' warm' : ''}`}>
@@ -150,6 +111,17 @@ export default function Services() {
               </a>
             </article>
           ))}
+        </div>
+
+        <div className="design-strip reveal" data-delay="3">
+          <span className="eyebrow design-strip-eyebrow">+ Design Support</span>
+          <p>
+            Thumbnails, banners, and brand visuals available as an add-on to any editing engagement.
+          </p>
+          <a href="#design" className="design-strip-link" aria-label="See design work">
+            <span className="icon-btn" aria-hidden="true"><ArrowIcon /></span>
+            See design work
+          </a>
         </div>
       </div>
     </section>

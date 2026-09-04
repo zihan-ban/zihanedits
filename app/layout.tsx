@@ -32,31 +32,31 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://zihanedits.vercel.app'),
-  title: 'Zihan — Short-Form Video Editor & Retention-Focused Content Operator',
+  title: 'Zihan — Video Editor & Designer',
   description:
-    'Zihan is a short-form video editor and content operator creating retention-focused Reels, TikToks, Shorts, talking-head edits, podcast clips, and agency white-label video edits.',
+    'Zihan is a video editor and designer creating retention-focused short-form and long-form video — Reels, TikToks, Shorts, and full YouTube videos — with thumbnail and brand design support for creators, brands, and agencies.',
   keywords:
-    'short-form video editor, retention-focused editing, Instagram Reels editor, TikTok video editor, YouTube Shorts editor, talking-head video editing, podcast repurposing, social media video editor, content operator, agency white-label video editing',
+    'video editor and designer, long-form video editor, YouTube video editor, short-form video editor, retention-focused editing, Instagram Reels editor, TikTok video editor, YouTube Shorts editor, thumbnail design, brand identity, talking-head video editing, podcast repurposing, agency white-label video editing',
   authors: [{ name: 'Sayeed Sabit Zihan' }],
   robots: 'index, follow',
   openGraph: {
-    title: 'Zihan — Short-Form Video Editor',
+    title: 'Zihan — Video Editor & Designer',
     description:
-      'Retention-focused short-form video editing for creators, personal brands, and agencies.',
+      'Retention-focused short-form and long-form video editing, plus design support, for creators, brands, and agencies.',
     type: 'website',
     images: [
       {
         url: '/assets/og-preview.jpg',
-        alt: 'Zihan — Short-Form Video Editor Portfolio Preview',
+        alt: 'Zihan — Video Editor & Designer Portfolio Preview',
       },
     ],
     siteName: 'Zihan Editor',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zihan — Short-Form Video Editor',
+    title: 'Zihan — Video Editor & Designer',
     description:
-      'Retention-focused short-form video editing for creators, personal brands, and agencies.',
+      'Retention-focused short-form and long-form video editing, plus design support, for creators, brands, and agencies.',
     images: ['/assets/og-preview.jpg'],
   },
 };
@@ -78,9 +78,9 @@ export default function RootLayout({
               '@type': 'Person',
               name: 'Sayeed Sabit Zihan',
               alternateName: 'Zihan',
-              jobTitle: 'Short-Form Video Editor',
+              jobTitle: 'Video Editor & Designer',
               description:
-                'Retention-focused short-form video editor and content operator specializing in Instagram Reels, TikTok, YouTube Shorts, talking-head edits, and podcast repurposing.',
+                'Video editor and designer specializing in retention-focused short-form and long-form video — Instagram Reels, TikTok, YouTube Shorts, and full YouTube videos — with thumbnail and brand design support.',
               email: 'mailto:12zihan34@gmail.com',
               address: {
                 '@type': 'PostalAddress',
@@ -93,21 +93,23 @@ export default function RootLayout({
               ],
               knowsAbout: [
                 'Short-form video editing',
+                'Long-form video editing',
+                'YouTube video editing',
                 'Retention editing',
                 'Instagram Reels',
                 'TikTok editing',
                 'YouTube Shorts',
                 'Podcast repurposing',
                 'Talking-head video editing',
+                'Thumbnail design',
+                'Brand identity design',
                 'Agency white-label editing',
-                'Content operation',
-                'Social media video production',
               ],
               offers: {
                 '@type': 'Offer',
-                name: 'Short-Form Video Editing Services',
+                name: 'Video Editing & Design Services',
                 description:
-                  'Retention-focused Reels, TikToks, Shorts, podcast clips, talking-head edits, and agency white-label video editing.',
+                  'Retention-focused short-form and long-form video editing — Reels, TikToks, Shorts, and full YouTube videos — with thumbnail, banner, and brand design support.',
                 areaServed: 'Worldwide',
                 availableLanguage: 'English',
               },

@@ -8,10 +8,11 @@ export default function RevealObserver() {
 
     if (prefersReduced) {
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-      document.getElementById('processLine')?.classList.add('drawn');
       return;
     }
 
+    // Fires when an element's top crosses 85% of the viewport height,
+    // and only once per element (unobserve = no replay on scroll-up).
     const revealIO = new IntersectionObserver(
       (entries) => {
         entries.forEach(e => {
@@ -21,33 +22,13 @@ export default function RevealObserver() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0, rootMargin: '0px 0px -15% 0px' }
     );
 
     document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
 
-    const processList = document.getElementById('processList');
-    const processLine = document.getElementById('processLine');
-    let lineIO: IntersectionObserver | null = null;
-
-    if (processList && processLine) {
-      lineIO = new IntersectionObserver(
-        (entries) => {
-          entries.forEach(e => {
-            if (e.isIntersecting) {
-              processLine.classList.add('drawn');
-              lineIO!.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.3 }
-      );
-      lineIO.observe(processList);
-    }
-
     return () => {
       revealIO.disconnect();
-      lineIO?.disconnect();
     };
   }, []);
 

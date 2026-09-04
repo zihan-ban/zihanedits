@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 
-const SECTIONS = ['work', 'services', 'about', 'proof', 'process', 'contact'];
+const SECTIONS = ['work', 'services', 'about', 'proof', 'contact'];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);

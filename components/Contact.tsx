@@ -7,8 +7,8 @@ export default function Contact() {
 
   async function handleShare() {
     const shareData = {
-      title: 'Zihan — Short-Form Video Editor',
-      text: 'Retention-focused short-form video editing for creators, personal brands, and agencies.',
+      title: 'Zihan — Video Editor & Designer',
+      text: 'Retention-focused short-form and long-form video editing, plus design support, for creators, brands, and agencies.',
       url: window.location.href,
     };
     try {
@@ -43,7 +43,7 @@ export default function Contact() {
           </h2>
           <p>
             Send the project details. I&apos;ll tell you what I&apos;d improve and how I&apos;d structure the edit.
-            Available for remote short-form editing projects with creators, brands, agencies, coaches,
+            Available for remote short-form and long-form projects with creators, brands, agencies,
             and businesses worldwide.
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function Contact() {
             <div className="avatar-lg">
               <img
                 src="/assets/zihan-profile.jpg"
-                alt="Sayeed Sabit Zihan — Short-form video editor"
+                alt="Sayeed Sabit Zihan — Video editor and designer"
                 loading="lazy"
                 decoding="async"
               />
@@ -72,10 +72,10 @@ export default function Contact() {
           </div>
 
           <h3 className="display contact-name">Sayeed Sabit Zihan</h3>
-          <div className="role">Short-Form Content Operator &amp; Video Editor</div>
+          <div className="role">Video Editor &amp; Designer</div>
 
           <div className="tags" role="list">
-            {['Retention Editing','Reels','TikTok','Shorts','Agency Support'].map((t) => (
+            {['Short-Form','Long-Form','Design','Agency Support'].map((t) => (
               <span key={t} className="t" role="listitem">{t}</span>
             ))}
           </div>
@@ -87,11 +87,11 @@ export default function Contact() {
             </div>
             <div className="stat">
               <div className="v">48hr</div>
-              <div className="k">Typical Turnaround</div>
+              <div className="k">Shorts</div>
             </div>
             <div className="stat">
-              <div className="v">9:16</div>
-              <div className="k">Native Format</div>
+              <div className="v">3–5d</div>
+              <div className="k">Long-Form</div>
             </div>
           </div>
 
